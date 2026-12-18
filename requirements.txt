@@ -1,0 +1,9 @@
+streamlit
+openai
+pydantic
+yfinance
+feedparser
+pandas
+numpy
+matplotlib
+python-dotenv

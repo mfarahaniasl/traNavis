@@ -1,0 +1,35 @@
+# Python / Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment Variables & Secrets (حیاتی)
+.env
+*.env
+!.env.example
+
+# App data, logs, reports & backups
+reports/
+backups/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives & Temporary artifacts
+*.zip
+*.tar.gz
+package.sh
+
+# OS / Editor artifacts
+.DS_Store
+.idea/
+.vscode/
+*.swp

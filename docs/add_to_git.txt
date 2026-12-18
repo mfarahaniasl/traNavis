@@ -1,0 +1,83 @@
+گام ۱: تنظیم دقیق و جامع .gitignore
+
+فایل .gitignore در ریشهٔ پروژه را با محتوای زیر بازنویسی کنید تا کلید API، محیط مجازی، دیتابیس‌ها و فایل‌های موقت به مخزن راه پیدا نکنند:
+
+                                                                    bash
+cat << 'EOF' > .gitignore
+# Python / Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual Environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment Variables & Secrets (حیاتی)
+.env
+*.env
+!.env.example
+
+# App data, logs, reports & backups
+reports/
+backups/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Archives & Temporary artifacts
+*.zip
+*.tar.gz
+package.sh
+
+# OS / Editor artifacts
+.DS_Store
+.idea/
+.vscode/
+*.swp
+EOF
+
+گام ۲: ایجاد .env.example (الگوی تنظیمات بدون افشای کلید)
+
+مطمئن شوید فایل .env.example در ریشه قرار دارد تا کاربر پس از git clone بداند چه متغیری را باید تنظیم کند:
+
+                                                                    bash
+cat << 'EOF' > .env.example
+GAPGPT_API_KEY=your_api_key_here
+EOF
+
+گام ۳: مقداردهی اولیه مخزن و بررسی وضعیت
+
+اگر مخزن را قبلاً init نکرده‌اید، دستورات زیر را به ترتیب اجرا کنید:
+
+                                                                    bash
+# مقداردهی مخزن
+git init
+
+# بررسی فایل‌هایی که قرار است ردیابی شوند
+git status
+
+    بررسی کنترلی: در خروجی git status باید مطمئن شوید که پوشهٔ .venv و فایل .env اصلاً در لیست Untracked files دیده نمی‌شوند.
+
+گام ۴: افزودن فایل‌ها و ثبت اولین کامیت (Initial Commit)
+
+                                                                    bash
+# افزودن تمام فایل‌های مجاز
+git add .
+
+# ثبت اولین کامیت پایدار
+git commit -m "feat: initial commit - traNavis automated market dashboard"
+
+گام ۵: (اختیاری) اتصال به مخزن ریموت (GitHub / GitLab)
+
+اگر قصد دارید پروژه را روی مخزن خصوصی یا عمومی بارگذاری کنید:
+
+                                                                    bash
+git branch -M main
+git remote add origin git@github.com:USERNAME/traNavis.git
+git push -u origin main
+
